@@ -1154,7 +1154,7 @@ const ME={
   /* what this is, for somebody who has never seen it: its name, who made it, what it is for */
   name:'A planner for your whole year',by:'Made by Devon Seegers for himself and his clients',what:'Find your moonshot, plan your weeks around it and get into flow\u00a0state.',
   /* where it leads. The address of the waitlist stands here once, and how is what to do on that page */
-  finder:'https://moonshot.devonseegers.com/#compass',wait:'https://www.devonseegers.com/contact',how:'It opens the contact page on his site. Write \u201c1:1 waitlist\u201d as the subject.',
+  finder:'https://moonshot.devonseegers.com/#compass',wait:'https://www.devonseegers.com/waitlist',how:'The form on his site asks for your name, your email and one question.',
   drafts:{},upgrade:false,open:true,fundName:'The basics',gameName:'The count',
   shape:{a:{f:6,t:8,k:'practice',n:'Slow morning',o:1},b:{f:8,t:12,k:'flow',n:'Deep work',o:2},c:{f:12,t:14,k:'move',n:'Lunch, then a walk',o:3},d:{f:14,t:17,k:'flow',n:'Projects',o:4},e:{f:17,t:20,k:'people',n:'People and dinner',o:5},f:{f:20,t:22,k:'close',n:'Close the day',o:6},g:{f:22,t:6,k:'rest',n:'Sleep',o:7}},
   on:(w,l)=>S.year.shape?l:w===0||w===6?[{...l[0],t:9},{id:'r',f:9,t:13,k:'people',n:w===6?'Open Saturday':'Long breakfast',o:2},{id:'s',f:13,t:20,k:'move',n:'Outside',o:3},...l.slice(-2)]:l,
