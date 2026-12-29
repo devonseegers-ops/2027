@@ -290,6 +290,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
 #s-flow .c-lift{left:20.75rem;bottom:1.25rem;width:15.5rem;height:10.75rem}
 #s-flow .c-cond{left:37rem;bottom:1.25rem;width:12.5rem;height:10.75rem;overflow:auto}
 #s-flow.noup .c-lift{width:24rem}#s-flow.noup .c-cond{left:45.5rem;width:20rem}
+#s-flow .c-cond ul:empty{display:none}#s-flow .c-cond .drafts .line{padding-top:.125rem;padding-bottom:.125rem}#s-flow .c-cond .src{margin-top:.125rem}#s-flow .c-cond .add{margin-top:0}
 #s-flow .c-up{left:50.25rem;right:1.5rem;bottom:1.25rem;height:10.75rem;overflow:auto}
 #s-review .ttl{left:1rem;top:.25rem;width:40rem}
 #s-review .c-sop{left:1rem;top:4.5rem;bottom:1.25rem;width:21rem;overflow:auto}
@@ -416,7 +417,7 @@ input[type=range].none::-webkit-slider-thumb{background:var(--quiet)}
 .resets{display:grid;grid-template-columns:repeat(3,1fr);gap:.375rem;margin-top:.625rem!important}.reset{position:relative;display:flex;flex-direction:column;align-items:center;gap:.25rem;color:var(--soft);font-size:.8125rem;transition:transform .5s var(--back),color .3s}.reset b{position:absolute;top:1.2rem;font:500 1rem/1 var(--serif);color:var(--ink)}.reset .ar{stroke:rgba(227,176,75,.55)}.reset:hover{transform:scale(1.06);color:var(--ink)}.reset:hover .ar{stroke:var(--gold)}
 .five{display:grid;justify-items:center;gap:1rem;text-align:center}.fring{position:relative;display:grid;place-items:center}.fring b{position:absolute;font-size:3.75rem}
 /* flow */
-.breathw{font-size:2rem;line-height:1.2;min-height:2.4rem}.pace{margin-top:.5rem;font-size:.8125rem}
+.breathw{font-size:2rem;line-height:1.2;min-height:2.4rem}.pace{margin-top:.5rem;font-size:.8125rem}.pace,.five .soft{text-wrap:balance}
 .fstrip{display:grid;grid-template-columns:repeat(35,1fr);gap:2px;height:3.75rem;align-items:end}.fstrip i{display:block;border-radius:2px;background:rgba(174,182,255,.16);height:12%}.fstrip i[data-f="1"]{height:22%;background:#3A4C8F}.fstrip i[data-f="2"]{height:40%;background:#4B68BE}.fstrip i[data-f="3"]{height:60%;background:#6A8CE6}.fstrip i[data-f="4"]{height:80%;background:#9DB5F7}.fstrip i[data-f="5"]{height:100%;background:#DCE4FF}
 .lift li>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lift li{display:grid;grid-template-columns:minmax(0,1fr) 2.75rem 1.875rem;gap:.5rem;align-items:center;padding:.1875rem 0;font-size:.8125rem}.lift b{font:500 1rem/1 var(--serif);text-align:right}.c-lift .soft{font-size:.8125rem;margin-top:.375rem}
 /* review and trends */
@@ -543,7 +544,7 @@ html{font-size:16px}
 #s-today .lt{height:21rem}#s-today .ttl h1.long{font-size:1.625rem}.echo .big{font-size:1.3125rem}.echo p{font-size:1rem}.echo .add{display:none}
 .tag .blk{font-size:.75rem;padding:.1875rem .4375rem}.tag .blk small{display:none}
 .ticks li{font-size:1rem;padding:.4375rem 0}.ticks li .tick{width:1.375rem;height:1.375rem}.ticks.two{grid-template-columns:1fr}
-.tick{width:1.5rem;height:1.5rem}.line{padding:.4375rem 1.75rem .4375rem 0;font-size:1rem}.cut{opacity:.7;top:.5rem}
+.tick{width:1.5rem;height:1.5rem}.line{padding:.4375rem 1.75rem .4375rem 0;font-size:1rem}.line.draft{align-items:center;padding-top:0;padding-bottom:0}.line.draft .keep{min-height:2.75rem;padding:0 .625rem}.line.draft .cut{top:50%;transform:translateY(-50%)}.cut{opacity:.7;top:.5rem}
 .funds .fund,.fund{padding:.5rem .875rem;font-size:.9375rem;border-radius:1.25rem}
 .rate button{width:2.625rem;height:2.625rem}
 #s-calendar .mnav{position:absolute;right:.875rem;top:3.75rem}#s-calendar .ttl{padding-right:7rem}.iconb{width:2.75rem;height:2.75rem}
@@ -1163,6 +1164,9 @@ const ME={
   /* the eight that #75HEALED rates every week, and its five daily practices, both in the words of its journal */
   fund:[['sleep','Sleep'],['calm','Calm'],['move','Movement'],['nature','Nature'],['food','Nourishment'],['people','Connection'],['quiet','Stillness'],['focus','Focus']],
   practice:['Breathe slowly for 10 minutes','Move for 20 minutes, no headphones','Read a real book for 20 minutes','Reflect on your day for 10 minutes','No scrolling from 8 pm to 10 am'],
+  /* from his research library: people find their own rhythm by breathing slowly in a way that feels comfortable, the body is the way in, and flow comes with a clear aim, a task that stretches and nothing in between */
+  pace:'In 5.5 seconds, out 5.5 seconds, or any slow pace that feels comfortable.',feel:'Feel your feet on the floor and the air on your skin.',
+  draftConditions:{from:'flow research. Keep what fits you',list:[{id:'n-c-aim',t:'I know what I want to finish'},{id:'n-c-stretch',t:'It stretches me a little'},{id:'n-c-quiet',t:'Nothing can interrupt me'}]},
   miss:'If you miss one, nothing starts over.',repair:'You missed a day, and nothing starts over. Put a hand on your heart, take three slow breaths and do a two-minute version now.',
   resets:[['Sit still','flow'],['Breathe','pond'],['Stretch','body'],['Walk outside','move'],['Play something','music'],['Clear one surface','close']],
   review:[['wins','What went well'],['weak','What got in the way'],['excited','What you are looking forward to'],['profit','The three things that matter most'],['people','Who to call']],
@@ -1177,7 +1181,7 @@ const ME={
     {id:'s4',name:'What stays here',key:['releasing','What are you ready to leave in 2026?'],more:[['close-no','Which yes becomes a no?']]},
     {id:'s5',name:'What comes with you',key:['close-carry','What comes with you, whatever happens?'],more:[['close-thank','Who do you still want to thank, and for what?']]},
     {id:'s6',name:'The first hour',key:['close-first','It is the first hour of 2027. Where are you, and what do you do?'],more:[]}],
-  credits:'The daily practices and the breath come from #75HEALED by Devon Seegers. The miracle question comes from solution-focused therapy, by Steve de Shazer and Insoo Kim Berg. Seasons of twelve weeks with a weekly score come from The 12 Week Year by Brian P. Moran and Michael Lennington. One big challenge and small adventures through the year is an idea from Jesse Itzler.',
+  credits:'The daily practices and the breath come from #75HEALED by Devon Seegers. The conditions for flow go back to the research of Mihaly Csikszentmihalyi. The miracle question comes from solution-focused therapy, by Steve de Shazer and Insoo Kim Berg. Seasons of twelve weeks with a weekly score come from The 12 Week Year by Brian P. Moran and Michael Lennington. One big challenge and small adventures through the year is an idea from Jesse Itzler.',
   close:''};
 /* the interview of this version, in the order Devon works in with people: first what somebody wants, then what matters most in it, then how it becomes a life */
 ME.stages=['Clarify','Simplify','Amplify'];
@@ -1744,7 +1748,7 @@ screen({id:'habits',name:'Habits',group:'day',icon:'habits',mood:[[.40,.48,.96],
 /* the coherence breath of #75HEALED: 5.5 seconds in, 5.5 seconds out, nothing held. How far in it is, and which half */
 const BREATH=5.5,breathAt=t=>{const u=(t/BREATH)%2,out=u>=1,f=out?u-1:u,e=f*f*(3-2*f);return{out,f,v:out?1-e:e,say:out?'Breathe out':'Breathe in'}};
 /* five minutes with one thing in them. The two that are about sitting and breathing count the breath */
-function five(name,kind){const calm=kind==='flow'||kind==='pond',n=el('b',{class:'huge num'}),w=el('p',{class:'big',hidden:!calm}),r=dialRing(17,2.2);let left=300,run=true,j;const box=el('div',{class:'five'},el('div',{class:'lab',text:name}),el('div',{class:'fring'},r,n),w,el('div',{class:'acts'},btn('Pause',e=>{run=!run;setText(e.currentTarget.lastChild,run?'Pause':'Go on')},'ghost'),btn('Done',()=>{end()},'')));
+function five(name,kind){const calm=kind==='flow'||kind==='pond',n=el('b',{class:'huge num'}),w=el('p',{class:'big',hidden:!calm}),r=dialRing(17,2.2);let left=300,run=true,j;const box=el('div',{class:'five'},el('div',{class:'lab',text:name}),el('div',{class:'fring'},r,n),w,calm&&ME.feel?el('p',{class:'soft',text:ME.feel}):null,el('div',{class:'acts'},btn('Pause',e=>{run=!run;setText(e.currentTarget.lastChild,run?'Pause':'Go on')},'ghost'),btn('Done',()=>{end()},'')));
   const end=()=>{if(j)j.stop();const p=rectOf(n),s=300-left,m=Math.max(1,Math.round(s/60));shut();/* opened by accident: nothing happened */if(s<20)return;saveDay({resets:{[slug(name)]:((dayOf().resets||{})[slug(name)]||0)+1}});Light.sparks(p.left+p.width/2,p.top+p.height/2,260);Light.ripple(p.left+p.width/2,p.top+p.height/2,3200);say(name+'. '+(m===1?'One minute that was yours.':['','','Two','Three','Four','Five'][m]+' minutes that were yours.'))};
   sheet(box,name);let last=Clock.t;j={run(t){const d=t-last;last=t;if($('#sheet').hidden){j.stop();return}if(run)left-=d;setText(n,Math.floor(Math.max(0,left)/60)+':'+pad(Math.floor(Math.max(0,left)%60)));r.set(1-left/300);if(calm)setText(w,breathAt(300-left).say);if(left<=0)end()},stop(){Clock.jobs.delete(j)}};Clock.jobs.add(j)}
 
@@ -1757,7 +1761,7 @@ screen({id:'flow',name:'Flow',group:'day',icon:'flow',mood:[[.30,.52,.96],[.60,.
     const rate=el('div',{class:'rate'},[1,2,3,4,5].map(n=>el('button',{type:'button',class:'num',text:String(n),'aria-label':'Flow '+n+' of 5',onclick:e=>{saveDay({flow:n});spark(e.currentTarget,20*n)}})));part(()=>[...rate.children].forEach((b,i)=>{attr(b,'aria-pressed',dayOf().flow===i+1);b.classList.toggle('in',i<(dayOf().flow||0))}));
     const lift=el('ol',{class:'lift'}),ln=el('p',{class:'soft'});part(()=>{const l=lifts();keyed(lift,l.slice(0,4),x=>x.n,()=>{const b=bar();return el('li',{},el('span'),b,el('b',{class:'num'}))},(n,x)=>{setText(n.children[0],x.n);const b=n.children[1];b.firstChild.style.setProperty('--v',clamp(x.d/2,0.04,1).toFixed(2));setText(n.children[2],'+'+x.d.toFixed(1))});const k=Object.values(S.days).filter(x=>x.flow).length;setText(ln,l.length?'Flow on the days with it, against the days without.':'Rate '+Math.max(1,10-k)+' more days and this shows what lifts you.')});
     const pr=el('ul',{class:'ticks'});for(const t of ME.practice){const k=slug(t),b=tick(t,()=>(dayOf().practice||{})[k],v=>saveDay({practice:{[k]:v}})),li=el('li',{},b,el('span',{text:t}));part(()=>{b.show();li.classList.toggle('done',!!(dayOf().practice||{})[k])});pr.append(li)}
-    root.classList.toggle('noup',ME.upgrade===false);into(root,this.lt,title('Flow',(ME.what?'Flow state is being so absorbed in something that you lose track of time. ':'')+'Take a moment to come back to yourself.'),el('div',{class:'breath pane'},w,bt,el('p',{class:'soft pace',text:'In 5.5 seconds, out 5.5 seconds.'})),card('The last 35 days',{cls:'c-strip'},strip,el('div',{class:'ratebox'},el('span',{class:'soft',text:'Flow today'}),rate)),card('What lifts you',{cls:'c-lift'},lift,ln),card('Today\u2019s practices',{cls:'c-prac'},pr),card('Your conditions',{cls:'c-cond'},ul,adder('Add a condition',()=>cl.add())),ME.upgrade===false?null:card('Your flow state upgrade',{cls:'c-up'},answer('flow-upgrade','Your flow state upgrade','This place is kept for your flow state upgrade.','mid')))},
+    root.classList.toggle('noup',ME.upgrade===false);into(root,this.lt,title('Flow',ME.what?'Flow state is being so absorbed in something that you lose track of time. Take a moment to come back to your body: feel your feet on the floor and breathe slowly.':'Take a moment to come back to yourself.'),el('div',{class:'breath pane'},w,bt,el('p',{class:'soft pace',text:ME.pace})),card('The last 35 days',{cls:'c-strip'},strip,el('div',{class:'ratebox'},el('span',{class:'soft',text:'Flow today'}),rate)),card('What lifts you',{cls:'c-lift'},lift,ln),card('Today\u2019s practices',{cls:'c-prac'},pr),card('Your conditions',{cls:'c-cond'},ul,draftRows(ME.draftConditions,x=>cond.write([...cond.read(),{id:x.id,t:x.t}])),adder('Add a condition',()=>cl.add())),ME.upgrade===false?null:card('Your flow state upgrade',{cls:'c-up'},answer('flow-upgrade','Your flow state upgrade','This place is kept for your flow state upgrade.','mid')))},
   light(){const N1=NARROW.matches,r=rectOf(this.lt),R=N1?r.width*.62:r.width*.47;return Shape.pond(this.lt,{r:R,orb:R*.19,drop:R*.10,hover:R*.09,amp:8})},
   tick(t){const s=this.shape;if(!s)return;if(this.on){const b=breathAt(t-this.t0);s.breath+=(.86+b.v*.24-s.breath)*.16;setText(this.w,b.say);this.w.style.opacity=String(.5+.5*Math.sin(Math.PI*b.f))}else{s.breath+=((1+Math.sin(t*Math.PI/BREATH)*.012)-s.breath)*.05;if(this.w.textContent){setText(this.w,'')}}}});
 /* what was different about the days with more flow */
