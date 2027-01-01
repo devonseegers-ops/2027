@@ -11,7 +11,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://2027.devonseegers.com/"><meta property="og:title" content="2027: a New Year’s ritual for flow state"><meta property="og:description" content="Devon Seegers made it for himself and his clients. It begins by closing out 2026, one question at a time, and in about 10 minutes you have your word, your moonshot and your first step. It is free.">
 <meta property="og:image" content="https://2027.devonseegers.com/2027-link-picture-1200x630-v1.6.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The year 2027 as a ring of golden lights around a chrome orb. Beside it: A New Year’s ritual for flow state">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RDbaX94PEgoRqY5HeUyi5TLwMLUEruSyIDG3Tz3AR4g='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2h7bkbT2B0dNFiMYZelkj06WAZeBk7XMYNQFlXMORW4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/png" href="2027-orb-icon-180-v1.0.png"><link rel="apple-touch-icon" href="2027-orb-icon-180-v1.0.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="2027"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
@@ -2419,7 +2419,7 @@ function aYear(j){j=tidy(j);if(!plain(j)||!plain(j.year))return null;const D=/^2
   for(const k in o.days){const x=o.days[k];nums(x,1e6,['steps']);nums(x,1440,['screen']);nums(x,5,['flow']);for(const f of['blocks','moves','habits','perfect','practice','fund','resets'])if(f in x&&!plain(x[f]))delete x[f];for(const b in x.blocks||{})if(x.blocks[b]!==null&&!(plain(x.blocks[b])&&x.blocks[b].min>0&&x.blocks[b].min<=1440))delete x.blocks[b]}
   return o}
 /* the name of the page about the person */
-const YOURS=()=>ME.places?'your Account page':'Settings',atYours=()=>ME.places?'on your Account page':'from Settings';
+const ownPage=()=>ONLINE?'Account':'Settings',YOURS=()=>ME.places?'your '+ownPage()+' page':'Settings',atYours=()=>ME.places?'on your '+ownPage()+' page':'from Settings';
 /* a link, the text from Settings, or a whole message with either of them in it */
 async function readYear(t){t=String(t);const m=t.replace(/\s+/g,'').match(/(?:^|[#&?])y=([\w-]{16,})/);if(m)return unpack(m[1]);const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)return null;try{return aYear(JSON.parse(t.slice(a,b+1)))}catch(e){return null}}
 
